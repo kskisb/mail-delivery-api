@@ -28,7 +28,8 @@ module App
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w[assets tasks])
+    # mail_delivery は buf generate の生成コードで Zeitwerk の命名規則に従わないため除外する
+    config.autoload_lib(ignore: %w[assets tasks mail_delivery])
 
     # Configuration for the application, engines, and railties goes here.
     #
