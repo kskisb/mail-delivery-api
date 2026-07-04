@@ -3,7 +3,9 @@ inherit_from: .rubocop_todo.yml
 AllCops:
   Exclude:
     - 'bin/**/*'
+    - 'lib/mail_delivery/**/*' # buf generate の自動生成コード（手動編集しない）
   NewCops: disable
+  SuggestExtensions: false
 
 Style/Documentation:
   Enabled: false
