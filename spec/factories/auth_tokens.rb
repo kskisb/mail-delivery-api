@@ -2,7 +2,11 @@
 
 FactoryBot.define do
   factory :auth_token do
-    token { 'MyString' }
-    user { nil }
+    user
+    expires_at { 30.days.from_now }
+
+    trait :expired do
+      expires_at { 1.day.ago }
+    end
   end
 end
