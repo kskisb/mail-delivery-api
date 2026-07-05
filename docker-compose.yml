@@ -8,9 +8,12 @@ services:
     ports:
       - "3000:3000"
     environment:
-      DATABASE_URL: postgres://postgres:password@db:5432/twirp_nuxt_development
+      # 接続先だけENVで渡す。DB名はRAILS_ENVごとにdatabase.ymlが決める。
+      # RAILS_ENVは指定しない → serverは既定でdevelopment、rspecはtestになる。
+      DATABASE_HOST: db
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: password
       REDIS_URL: redis://redis:6379/0
-      RAILS_ENV: development
       BUNDLE_WITHOUT: ""
     depends_on:
       - db
@@ -23,9 +26,10 @@ services:
       - .:/rails
       - bundle_cache:/usr/local/bundle
     environment:
-      DATABASE_URL: postgres://postgres:password@db:5432/twirp_nuxt_development
+      DATABASE_HOST: db
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: password
       REDIS_URL: redis://redis:6379/0
-      RAILS_ENV: development
       BUNDLE_WITHOUT: ""
     depends_on:
       - db
